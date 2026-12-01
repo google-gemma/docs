@@ -56,6 +56,7 @@ SOURCES: tuple[Path | tuple[Path, str], ...] = (
     (REPO_ROOT / "docs" / "models" / "embeddinggemma" / "multimodal.md", "embeddinggemma-multimodal"),
     (REPO_ROOT / "docs" / "models" / "embeddinggemma" / "fine-tuning.md", "embeddinggemma-fine-tuning"),
     (REPO_ROOT / "docs" / "models" / "embeddinggemma" / "fine-tuning-multimodal.md", "embeddinggemma-fine-tuning-multimodal"),
+    (REPO_ROOT / "docs" / "models" / "cellgemma" / "inference.md", "cellgemma-inference"),
     (REPO_ROOT / "docs" / "models" / "paligemma" / "inference.md", "paligemma-inference"),
     (REPO_ROOT / "docs" / "models" / "paligemma" / "fine-tuning.md", "paligemma-fine-tuning"),
     (REPO_ROOT / "docs" / "models" / "recurrentgemma" / "inference.md", "recurrentgemma-inference"),

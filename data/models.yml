@@ -115,6 +115,17 @@ families:
       - id: 740m
         name: 740M
         hf: google/embeddinggemma-2
+  - id: cellgemma
+    name: CellGemma
+    page: models/cellgemma/model-card.md
+    group: variant
+    based_on: gemma-4        # "built by Google DeepMind on the Gemma 4 E4B architecture"
+    tagline: Gemma 4 E4B fine-tuned for cellular perturbation prediction
+    sizes:
+      - id: e4b
+        name: E4B
+        parameters: 4.5B effective
+        hf: google/cellgemma-e4b
   - id: paligemma
     name: PaliGemma
     page: models/paligemma/model-card-v1.md

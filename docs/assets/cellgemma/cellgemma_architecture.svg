@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1364" width="820" height="1364">
+<defs>
+  <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#94A3B8"/>
+  </marker>
+  <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6B71B3"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="820" height="1364" fill="#FFFFFF"/>
+<rect x="130.0" y="24" width="148" height="146" rx="14" ry="14" fill="#FAFBFC" stroke="#DFE5EE" stroke-width="1.25"/>
+<g transform="translate(201.5,84.0)" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <polygon points="-28.0,-10.5 -15.4,-3.2 -15.4,11.2 -28.0,18.5 -40.6,11.2 -40.6,-3.2"/>
+  <line x1="-28.0" y1="-7.3" x2="-18.2" y2="-1.7" stroke-width="1.2"/>
+  <line x1="-18.2" y1="9.7" x2="-28.0" y2="15.3" stroke-width="1.2"/>
+  <line x1="-37.8" y1="9.7" x2="-37.8" y2="-1.7" stroke-width="1.2"/>
+  <line x1="-40.6" y1="-3.2" x2="-49.6" y2="-8.2"/>
+  <line x1="-15.4" y1="-3.2" x2="-3.9" y2="-9.8"/>
+  <line x1="-3.9" y1="-9.8" x2="8.6" y2="-2.8"/>
+  <line x1="7.1" y1="-3.8" x2="7.1" y2="-14.8" stroke-width="1.2"/>
+  <line x1="10.1" y1="-3.8" x2="10.1" y2="-14.8" stroke-width="1.2"/>
+  <line x1="8.6" y1="-2.8" x2="20.9" y2="-3.2"/>
+  <polygon points="33.5,-10.5 46.1,-3.2 46.1,11.2 33.5,18.5 20.9,11.2 20.9,-3.2"/>
+  <line x1="33.5" y1="-7.3" x2="43.3" y2="-1.7" stroke-width="1.2"/>
+  <line x1="43.3" y1="9.7" x2="33.5" y2="15.3" stroke-width="1.2"/>
+  <line x1="23.7" y1="9.7" x2="23.7" y2="-1.7" stroke-width="1.2"/>
+  <line x1="46.1" y1="11.2" x2="55.1" y2="16.2"/>
+  <rect x="-9.4" y="-15.8" width="11" height="11" fill="#FAFBFC" stroke="none"/>  <text x="-3.9" y="-6.2" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1E293B" stroke="none">N</text>
+  <text x="8.6" y="-17.2" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1E293B" stroke="none">O</text>
+</g>
+<text x="204.0" y="148" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E293B">Perturbation</text>
+<rect x="302.0" y="24" width="388.0" height="146" rx="14" ry="14" fill="#FAFBFC" stroke="#DFE5EE" stroke-width="1.25"/>
+<circle cx="350.0" cy="97.0" r="29" fill="#E9EEF5" stroke="#BDC8D8" stroke-width="1.3"/>
+<circle cx="346.5" cy="94.5" r="11" fill="#D5DFEC" stroke="#A3B2C6" stroke-width="1.15"/>
+<text x="400.0" y="59" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#334155">Control cell (Source)</text>
+<rect x="400.0" y="68" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#8799AE" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="426.6" y="68" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#9AA9BB" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="453.2" y="68" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#A8B5C5" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="479.8" y="68" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#B6C1CE" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="506.4" y="68" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#C3CCD7" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="533.0" y="68" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#D0D7DF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="559.6" y="68" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#DCE1E7" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="586.2" y="68" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#E8EBEF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="612.8" y="68" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#F4F5F7" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="639.4" y="68" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="400.0" y="120" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#5860A8">Mean Shift</text>
+<rect x="400.0" y="129" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#8B91D0" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="426.6" y="129" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#9DA2D7" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="453.2" y="129" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#ABB0DD" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="479.8" y="129" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#B9BCE2" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="506.4" y="129" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#C5C8E8" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="533.0" y="129" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#D1D4ED" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="559.6" y="129" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#DDDFF1" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="586.2" y="129" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#E9EAF6" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="612.8" y="129" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#F4F5FB" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="639.4" y="129" width="24.0" height="19.0" rx="2.5" ry="2.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="410" y1="172" x2="410" y2="212" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+<text x="410" y="234" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#475569">Rank top 1,000 expressed genes into text prompt</text>
+<text x="260.0" y="268.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569">Source</text>
+<g><rect x="274.0" y="250.0" width="84.0" height="28.0" rx="14.0" ry="14.0" fill="#F4F6F9" stroke="#D5DDE8" stroke-width="1.15"/><text x="316.0" y="268.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">MALAT1</text></g>
+<g><rect x="368.0" y="250.0" width="84.0" height="28.0" rx="14.0" ry="14.0" fill="#F4F6F9" stroke="#D5DDE8" stroke-width="1.15"/><text x="410.0" y="268.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">EEF1A1</text></g>
+<g><rect x="462.0" y="250.0" width="84.0" height="28.0" rx="14.0" ry="14.0" fill="#F4F6F9" stroke="#D5DDE8" stroke-width="1.15"/><text x="504.0" y="268.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">ACTB</text></g>
+<text x="558.0" y="268.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748B">... 1,000</text>
+<text x="260.0" y="306.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#5860A8">Mean Shift</text>
+<g><rect x="274.0" y="288.0" width="84.0" height="28.0" rx="14.0" ry="14.0" fill="#F1F0FA" stroke="#D0CEE8" stroke-width="1.15"/><text x="316.0" y="306.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#414785">MALAT1</text></g>
+<g><rect x="368.0" y="288.0" width="84.0" height="28.0" rx="14.0" ry="14.0" fill="#F1F0FA" stroke="#D0CEE8" stroke-width="1.15"/><text x="410.0" y="306.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#414785">ACTB</text></g>
+<g><rect x="462.0" y="288.0" width="84.0" height="28.0" rx="14.0" ry="14.0" fill="#F1F0FA" stroke="#D0CEE8" stroke-width="1.15"/><text x="504.0" y="306.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#414785">RPL13</text></g>
+<text x="558.0" y="306.5" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#7A7FB8">... 1,000</text>
+<line x1="410" y1="326.0" x2="410" y2="367" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+<rect x="130.0" y="370" width="560" height="166" rx="16" ry="16" fill="#FFFFFF" stroke="#C5D1E0" stroke-width="1.35"/>
+<text x="152.0" y="398" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1E293B">Stage 1 · CellGemma</text>
+<rect x="170.0" y="416" width="480" height="42" rx="10" ry="10" fill="#F2F5F9" stroke="#D8E0EB" stroke-width="1.2"/>
+<text x="410" y="442" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#2D3B4E">Gene-Native Tokenizer (+20K genes)</text>
+<rect x="170.0" y="473" width="480" height="42" rx="10" ry="10" fill="#EDF4FC" stroke="#5A94D6" stroke-width="1.45"/>
+<text x="410" y="499" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E5AA8">Fine-Tuned Gemma 4 E4B</text>
+<path d="M 130.0 97.0 L 100.0 97.0 Q 86.0 97.0 86.0 111.0 L 86.0 439.0 Q 86.0 453.0 100.0 453.0 L 127.0 453.0" fill="none" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+<line x1="410" y1="538" x2="410" y2="575.0" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+<g><rect x="129.5" y="583.0" width="86.0" height="30.0" rx="15.0" ry="15.0" fill="#E0F3E7" stroke="#95CFA9" stroke-width="1.15"/><text x="172.5" y="601.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#1E693D">+HSP90AA1</text></g>
+<g><rect x="224.5" y="583.0" width="86.0" height="30.0" rx="15.0" ry="15.0" fill="#FBE5E8" stroke="#E4A4AC" stroke-width="1.15"/><text x="267.5" y="601.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#9A2D3B">-FNDC3B</text></g>
+<g><rect x="319.5" y="583.0" width="86.0" height="30.0" rx="15.0" ry="15.0" fill="#EAF6EE" stroke="#B0DCC0" stroke-width="1.15"/><text x="362.5" y="601.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#2A7347">+ARL6IP1</text></g>
+<g><rect x="414.5" y="583.0" width="86.0" height="30.0" rx="15.0" ry="15.0" fill="#FCEEEF" stroke="#ECBDC3" stroke-width="1.15"/><text x="457.5" y="601.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#A6404D">-NDRG1</text></g>
+<g><rect x="509.5" y="583.0" width="86.0" height="30.0" rx="15.0" ry="15.0" fill="#F2FAF5" stroke="#CAE7D4" stroke-width="1.15"/><text x="552.5" y="601.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#3B7E56">+TOP2A</text></g>
+<g><rect x="604.5" y="583.0" width="86.0" height="30.0" rx="15.0" ry="15.0" fill="#FDF5F6" stroke="#F2D4D8" stroke-width="1.15"/><text x="647.5" y="601.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600" fill="#B25864">-MDM2</text></g>
+<text x="410" y="635.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#64748B">Ranked residual DEGs ordered by magnitude</text>
+<line x1="125.5" y1="598" x2="101.5" y2="598" stroke="#94A3B8" stroke-width="1.35" stroke-dasharray="4,3" marker-end="url(#arrow-gray)"/>
+<text x="94.5" y="588" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748B">Optional exit</text>
+<text x="94.5" y="602" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B">Direct pathway</text>
+<text x="94.5" y="616" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748B">enrichment</text>
+<line x1="410" y1="646.0" x2="410" y2="695" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+<rect x="130.0" y="698" width="560" height="228" rx="16" ry="16" fill="#FFFFFF" stroke="#C5D1E0" stroke-width="1.35"/>
+<text x="152.0" y="726" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1E293B">Stage 2 · ExpressionDecoder</text>
+<rect x="170.0" y="744" width="480" height="40" rx="10" ry="10" fill="#F5F7FA" stroke="#DCE2EC" stroke-width="1.2"/>
+<text x="410" y="769" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#2D3B4E">Rank &amp; sign features (+ baseline)</text>
+<rect x="178.0" y="797" width="480" height="42" rx="10" ry="10" fill="#F5F9FE" stroke="#A6C8EB" stroke-width="1.15"/>
+<rect x="174.0" y="800" width="480" height="42" rx="10" ry="10" fill="#F1F7FD" stroke="#82B0E2" stroke-width="1.25"/>
+<rect x="170.0" y="803" width="480" height="42" rx="10" ry="10" fill="#EDF4FC" stroke="#5A94D6" stroke-width="1.45"/>
+<text x="410" y="829" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E5AA8">Dataset-Specific MLP</text>
+<rect x="170.0" y="861" width="480" height="40" rx="10" ry="10" fill="#F5F7FA" stroke="#DCE2EC" stroke-width="1.2"/>
+<text x="410" y="886" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="500" fill="#2D3B4E">Soft-Clamp (baseline + δ ≥ 0)</text>
+<line x1="410" y1="928" x2="410" y2="970" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+<text x="410" y="986" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569">Residual deltas (δ)</text>
+<g><rect x="181.0" y="1000.0" width="68.0" height="28.0" rx="14.0" ry="14.0" fill="#E0F3E7" stroke="#95CFA9" stroke-width="1.15"/><text x="215.0" y="1018.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E693D">+0.38</text></g>
+<g><rect x="259.0" y="1000.0" width="68.0" height="28.0" rx="14.0" ry="14.0" fill="#FBE5E8" stroke="#E4A4AC" stroke-width="1.15"/><text x="293.0" y="1018.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9A2D3B">-0.46</text></g>
+<g><rect x="337.0" y="1000.0" width="68.0" height="28.0" rx="14.0" ry="14.0" fill="#EAF6EE" stroke="#B0DCC0" stroke-width="1.15"/><text x="371.0" y="1018.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2A7347">+0.30</text></g>
+<g><rect x="415.0" y="1000.0" width="68.0" height="28.0" rx="14.0" ry="14.0" fill="#FCEEEF" stroke="#ECBDC3" stroke-width="1.15"/><text x="449.0" y="1018.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#A6404D">-0.41</text></g>
+<g><rect x="493.0" y="1000.0" width="68.0" height="28.0" rx="14.0" ry="14.0" fill="#F2FAF5" stroke="#CAE7D4" stroke-width="1.15"/><text x="527.0" y="1018.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#3B7E56">+0.29</text></g>
+<g><rect x="571.0" y="1000.0" width="68.0" height="28.0" rx="14.0" ry="14.0" fill="#FDF5F6" stroke="#F2D4D8" stroke-width="1.15"/><text x="605.0" y="1018.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#B25864">-0.35</text></g>
+<line x1="410" y1="1034.0" x2="410" y2="1068" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+<circle cx="410" cy="1088" r="17" fill="#F1F0FA" stroke="#6B71B3" stroke-width="1.7"/>
+<line x1="403.5" y1="1088" x2="416.5" y2="1088" stroke="#5860A8" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="410" y1="1081.5" x2="410" y2="1094.5" stroke="#5860A8" stroke-width="1.9" stroke-linecap="round"/>
+<text x="380" y="1092.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#475569">baseline + δ</text>
+<path d="M 690.0 138.5 L 720.0 138.5 Q 734.0 138.5 734.0 152.5 L 734.0 1074 Q 734.0 1088 720.0 1088 L 431 1088" fill="none" stroke="#6B71B3" stroke-width="1.5" marker-end="url(#arrow-indigo)"/>
+<circle cx="734.0" cy="824.0" r="3.2" fill="#6B71B3"/>
+<line x1="734.0" y1="824.0" x2="661.0" y2="824.0" stroke="#6B71B3" stroke-width="1.5" marker-end="url(#arrow-indigo)"/>
+<line x1="410" y1="1107" x2="410" y2="1145" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+<rect x="130.0" y="1148" width="560" height="190" rx="16" ry="16" fill="#FAFBFC" stroke="#DFE5EE" stroke-width="1.25"/>
+<line x1="424" y1="1170" x2="424" y2="1316" stroke="#E8EDF3" stroke-width="1.1"/>
+<text x="154.0" y="1237.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Predicted</text>
+<text x="154.0" y="1255.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Log-Fold Change</text>
+<line x1="272.0" y1="1193.0" x2="272.0" y2="1293.0" stroke="#94A3B8" stroke-width="1.15"/>
+<line x1="272.0" y1="1243.0" x2="408.0" y2="1243.0" stroke="#94A3B8" stroke-width="1.15"/>
+<rect x="280.0" y="1199.0" width="7.4" height="44" rx="1.0" fill="#4DA973"/>
+<rect x="292.2" y="1243.0" width="7.4" height="39" rx="1.0" fill="#DA6E72"/>
+<rect x="304.4" y="1209.0" width="7.4" height="34" rx="1.0" fill="#4DA973"/>
+<rect x="316.6" y="1243.0" width="7.4" height="30" rx="1.0" fill="#DA6E72"/>
+<rect x="328.8" y="1217.0" width="7.4" height="26" rx="1.0" fill="#4DA973"/>
+<rect x="341.0" y="1243.0" width="7.4" height="22" rx="1.0" fill="#DA6E72"/>
+<rect x="353.2" y="1225.0" width="7.4" height="18" rx="1.0" fill="#4DA973"/>
+<rect x="365.4" y="1243.0" width="7.4" height="14" rx="1.0" fill="#DA6E72"/>
+<rect x="377.6" y="1233.0" width="7.4" height="10" rx="1.0" fill="#4DA973"/>
+<rect x="389.8" y="1243.0" width="7.4" height="7" rx="1.0" fill="#DA6E72"/>
+<circle cx="557.0" cy="1229.0" r="26.0" fill="#EAEFF5" stroke="#BDC8D8" stroke-width="1.35"/>
+<circle cx="549.0" cy="1223.0" r="2.1" fill="#4DA973"/>
+<circle cx="562.0" cy="1220.0" r="2.1" fill="#4DA973"/>
+<circle cx="554.0" cy="1231.0" r="2.1" fill="#4DA973"/>
+<circle cx="567.0" cy="1228.0" r="2.1" fill="#4DA973"/>
+<circle cx="547.0" cy="1234.0" r="2.1" fill="#DA6E72"/>
+<circle cx="559.0" cy="1238.0" r="2.1" fill="#DA6E72"/>
+<circle cx="566.0" cy="1236.0" r="2.1" fill="#DA6E72"/>
+<circle cx="555.0" cy="1219.0" r="2.1" fill="#DA6E72"/>
+<rect x="585.5" y="1227.1" width="14" height="3.8" fill="#4DA973" transform="rotate(-165 557.0 1229.0)"/>
+<rect x="585.5" y="1227.1" width="29" height="3.8" fill="#4DA973" transform="rotate(-135 557.0 1229.0)"/>
+<rect x="585.5" y="1227.1" width="18" height="3.8" fill="#4DA973" transform="rotate(-105 557.0 1229.0)"/>
+<rect x="585.5" y="1227.1" width="32" height="3.8" fill="#4DA973" transform="rotate(-75 557.0 1229.0)"/>
+<rect x="585.5" y="1227.1" width="13" height="3.8" fill="#4DA973" transform="rotate(-45 557.0 1229.0)"/>
+<rect x="585.5" y="1227.1" width="25" height="3.8" fill="#4DA973" transform="rotate(-15 557.0 1229.0)"/>
+<rect x="585.5" y="1227.1" width="23" height="3.8" fill="#DA6E72" transform="rotate(15 557.0 1229.0)"/>
+<rect x="585.5" y="1227.1" width="12" height="3.8" fill="#DA6E72" transform="rotate(45 557.0 1229.0)"/>
+<rect x="585.5" y="1227.1" width="31" height="3.8" fill="#DA6E72" transform="rotate(75 557.0 1229.0)"/>
+<rect x="585.5" y="1227.1" width="17" height="3.8" fill="#DA6E72" transform="rotate(105 557.0 1229.0)"/>
+<rect x="585.5" y="1227.1" width="27" height="3.8" fill="#DA6E72" transform="rotate(135 557.0 1229.0)"/>
+<rect x="585.5" y="1227.1" width="13" height="3.8" fill="#DA6E72" transform="rotate(165 557.0 1229.0)"/>
+<text x="557.0" y="1319" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Predicted single cell</text>
+</svg>

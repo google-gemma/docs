@@ -136,3 +136,22 @@
     min-height: 36rem;
   }
 }
+
+/* Wide interactive studio embeds (e.g. CellGemma Perturbation Studio): use the
+   full available canvas width beside the left navigation rail while keeping
+   surrounding prose at a comfortable reading measure. */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--secondary[hidden] ~ .md-content:has(.demo-embed--wide) {
+    max-width: 112rem;
+    padding-inline: var(--gemma-space-4);
+  }
+
+  .md-content:has(.demo-embed--wide) .md-typeset > p {
+    max-width: 60rem;
+  }
+}
+
+.md-typeset .demo-embed--wide,
+.md-typeset .demo-embed--wide iframe {
+  min-height: clamp(48rem, 78vh, 62rem);
+}

@@ -7,6 +7,10 @@ source_url: "https://ai.google.dev/gemma/docs/releases.md.txt"
 
 This page documents releases for the Gemma family of models.
 
+## December 1, 2026
+
+- Release of [CellGemma](cellgemma/model-card.md) in E4B parameter size.
+
 ## October 6, 2026
 
 - Release of [EmbeddingGemma 2](embeddinggemma/model-card-v2.md).

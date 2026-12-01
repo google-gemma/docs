@@ -22,7 +22,7 @@ extra_css = [
   "stylesheets/icons.css?v=2",       # inlined icon-set SVGs and card icons
   "stylesheets/engine-grid.css?v=2", # quickstart: the "run it with" engine grid
   "stylesheets/model-tree.css?v=2",  # models overview: the family lineage tree
-  "stylesheets/embeds.css?v=2",      # external interactive demos
+  "stylesheets/embeds.css?v=3",      # external interactive demos
   "stylesheets/page-context.css?v=2",# the applicability bar above every H1
   "stylesheets/tokens.css?v=2",      # chat-token badges
   "stylesheets/tuning-map.css?v=3",  # interactive fine-tuning pipeline map
@@ -128,6 +128,11 @@ nav = [
         { "Multimodal embeddings" = "models/embeddinggemma/multimodal.md" },
         { "Fine-tuning" = "models/embeddinggemma/fine-tuning.md" },
         { "Multimodal fine-tuning" = "models/embeddinggemma/fine-tuning-multimodal.md" },
+      ]},
+      { "CellGemma" = [
+        { "Model card" = "models/cellgemma/model-card.md" },
+        { "Predict perturbations" = "models/cellgemma/inference.md" },
+        { "Interactive demo" = "models/cellgemma/demo.md" },
       ]},
       { "PaliGemma" = [
         { "Overview" = "models/paligemma/index.md" },
