@@ -14,6 +14,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import sys
 import tempfile
@@ -25,6 +26,26 @@ import notebooks
 
 
 class NotebookExportTests(unittest.TestCase):
+    def test_cellgemma_parser_keeps_first_rank_and_direction_for_each_gene(self):
+        guide = notebooks.REPO_ROOT / "docs/models/cellgemma/inference.md"
+        cells = notebooks.export_cells(guide.read_text(encoding="utf-8"))
+        cell = next(
+            "".join(cell["source"])
+            for cell in cells
+            if cell["cell_type"] == "code"
+            and "def parse_output_sentence(" in "".join(cell["source"])
+        )
+        parser = next(
+            node for node in ast.parse(cell).body
+            if isinstance(node, ast.FunctionDef) and node.name == "parse_output_sentence"
+        )
+        namespace = {}
+        exec(compile(ast.Module(body=[parser], type_ignores=[]), str(guide), "exec"), namespace)
+        parsed = namespace["parse_output_sentence"](
+            "-a +B +unknown +A +b -C +D -c", {"A": 0, "B": 1, "C": 2, "D": 3}
+        )
+        self.assertEqual(parsed, (["B", "D"], ["A", "C"]))
+
     def test_only_marked_cells_are_executable(self):
         body = """# Guide
 

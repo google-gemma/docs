@@ -276,7 +276,7 @@ print(drug_response)
 
 Stage 2 turns those discrete `+GENE` and `-GENE` tokens back into continuous expression numbers.
 
-First, we split the generated tokens into upregulated (`+`) and downregulated (`-`) lists, discarding any token not present in the dataset's gene vocabulary while **preserving rank order**—genes predicted earlier correspond to larger residual shifts. Then we pass each gene's direction, rank, list lengths, task indicator, and baseline expression into `tahoe_decoder` to obtain per-gene residual deltas (`residual_vec`).
+First, we split the generated tokens into upregulated (`+`) and downregulated (`-`) lists. We keep the first occurrence of each gene in the dataset's vocabulary, preserving its direction and rank order. Then we pass each gene's direction, rank, list lengths, task indicator, and baseline expression into `tahoe_decoder` to obtain per-gene residual deltas (`residual_vec`).
 
 Adding `residual_vec` to `baseline` gives the predicted post-perturbation expression, and subtracting `ctrl_expr` yields the predicted log-fold change (LFC):
 
@@ -288,12 +288,17 @@ _MEAN_GLOBAL_TASK_ONE_HOT = [0.0] * 7 + [1.0]
 def parse_output_sentence(
     sentence: str, gene_to_idx: dict[str, int]
 ) -> tuple[list[str], list[str]]:
-    """Split model output into known upregulated and downregulated genes."""
-    tokens = sentence.split()
-    up = [t[1:].upper() for t in tokens if t.startswith("+")]
-    down = [t[1:].upper() for t in tokens if t.startswith("-")]
-    up = [g for g in up if g in gene_to_idx]
-    down = [g for g in down if g in gene_to_idx]
+    """Split model output into ranked lists, keeping each known gene once."""
+    up, down = [], []
+    seen = set()
+    for token in sentence.split():
+        if len(token) < 2 or token[0] not in "+-":
+            continue
+        gene = token[1:].upper()
+        if gene in seen or gene not in gene_to_idx:
+            continue
+        seen.add(gene)
+        (up if token[0] == "+" else down).append(gene)
     return up, down
 
 
