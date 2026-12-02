@@ -298,19 +298,47 @@ outputs = target_model.generate(
 )
 ```
 
-!!! warning "⚠️ Simulated candidate logits in the browser demo"
-    Running a live Gemma 4 forward pass to compute all `262,144` output logits at every decoding step requires gigabytes of model weights and GPU/NPU compute. In the interactive simulator above:
+### Discrete Text Diffusion (`DiffusionGemma`)
 
-    - **Verified Gemma 4 specs & exact live math**: Every candidate **Token ID** (`▁Paris` `#9079`, `▁located` `#5628`, `▁Lyon` `#49533`, `▁crystal` `#12707`, `len` `#3469`, etc. from `google/gemma-4-E2B-it/tokenizer.json`), Gemma 4's default generation config (`temperature = 1.0`, `top_k = 64`, `top_p = 0.95`), the **Final Logit Softcapping** formula ($30.0 \cdot \tanh(z / 30.0)$), and the **Temperature-scaled Softmax ($P(t_i) = \text{softmax}(z_i / T)$), Top-K / Top-P (Nucleus) cutoff, and weighted random sampling** all execute live in your browser as you drag the sliders.
-    - **Simulated candidate logits & MTP trace**: Instead of scoring all `262,144` vocabulary tokens via a neural forward pass, each autoregressive step uses a **curated top-6 pseudo-logit table** (and a representative 4-token **Multi-Token Prediction** speculative step where the target model accepts 3 drafts and replaces a missed 4th draft with its own prediction) so you can clearly see how Temperature reshapes the probability distribution and where the `✂ Nucleus / Top-K Cutoff` line slices the tail.
+While standard decoding and MTP still generate left-to-right, **[DiffusionGemma 26B A4B](../models/diffusiongemma/explained.md)** breaks the single-user memory bottleneck by generating an entire **256-token canvas** in parallel:
+
+1. **Incremental Causal Prefill + Bidirectional Canvas**: A single fine-tuned Gemma 4 26B A4B MoE backbone (`3.8B` active parameters across `30` layers) uses **causal attention** to prefill your prompt (and finalized blocks) into the KV cache, then switches to **bidirectional attention** over a 256-token canvas initialized with **uniform random vocabulary tokens** (**Uniform State Diffusion**, rather than rigid `[MASK]` tokens).
+2. **Temperature Schedule (`0.80 → 0.40`)**: Rather than a fixed sampling temperature, DiffusionGemma linearly decays temperature from **`0.80` down to `0.40`** across denoising passes—encouraging exploration while the canvas is noisy and sharpening predictions as context stabilizes.
+3. **Entropy-Bounded Sampler & Re-Noising (`entropy_bound = 0.10`)**: At every denoising pass, the sampler computes Shannon entropy $H = -\sum_i p_i \ln p_i$ at each canvas position, sorts positions from lowest entropy (most confident) to highest, and accepts confident tokens in parallel as long as $\sum_{j \in S} H_j - \max_{j \in S} H_j \le 0.10$. Uncertain positions are **re-noised** with fresh random vocabulary tokens so later passes can revise earlier guesses when surrounding context changes.
+4. **Adaptive Early Stopping (`H < 0.005`, `stability = 1`)**: Although the maximum step budget is **`48`** denoising passes, DiffusionGemma stops early as soon as average canvas entropy drops below **`0.005`** and top-1 predictions remain identical across consecutive passes—often completing structured tasks like code in fewer passes and yielding **`15–20` tokens per forward pass**.
+
+#### Self-correction: Why Uniform State Diffusion can revise mistakes
+
+Standard autoregressive models—and even early **masked diffusion** models, where replacing a `[MASK]` token locks that word in place—cannot revisit an earlier token once it is committed. **DiffusionGemma** avoids this rigidity through **Uniform State Diffusion** and **self-conditioning**:
+
+- **Every position stays mutable**: Because noise is represented as random vocabulary tokens rather than `[MASK]` placeholders, the bidirectional denoiser re-scores **all 256 canvas positions** on every pass—not just unmasked gaps.
+- **Self-conditioning carries confidence memory**: After each step, DiffusionGemma multiplies its post-softmax probability distribution by the embedding table and feeds that summary into the next pass, giving the model memory of what it predicted and how confident it was.
+- **Re-noising enables dynamic revision**: If a token's confidence drops in a later pass because newly emerged surrounding words contradict it, the Entropy-Bounded Sampler **re-noises** that position (replacing it with a fresh random token so the model stays aligned with its training distribution) rather than keeping a stale guess. On the next pass, the denoiser replaces it with a better fit—such as revising Slot 3's tentative Pass 1 guess (`▁known`), which gets re-noised in Pass 2 as `▁over ▁the ▁world` emerges, into `▁famous` (marked `✦` in the demo above) in Pass 3.
+
+```python
+from transformers import DiffusionGemmaForBlockDiffusion, AutoProcessor, TextDiffusionStreamer
+
+MODEL_ID = "google/diffusiongemma-26B-A4B-it"
+model = DiffusionGemmaForBlockDiffusion.from_pretrained(MODEL_ID, dtype="auto", device_map="auto")
+processor = AutoProcessor.from_pretrained(MODEL_ID)
+streamer = TextDiffusionStreamer(tokenizer=processor.tokenizer)
+
+outputs = model.generate(**inputs, max_new_tokens=512, streamer=streamer)
+```
+
+!!! warning "⚠️ Simulated candidate logits in the browser demo"
+    Running a live Gemma 4 or DiffusionGemma forward pass to compute all `262,144` output logits at every decoding step requires gigabytes of model weights and GPU/NPU compute. In the interactive simulator above:
+
+    - **Verified Gemma 4 specs & exact live math**: Every candidate **Token ID** (`▁Paris` `#9079`, `▁located` `#5628`, `▁Lyon` `#49533`, `▁crystal` `#12707`, `len` `#3469`, etc. from `google/gemma-4-E2B-it/tokenizer.json`), Gemma 4's default generation config (`temperature = 1.0`, `top_k = 64`, `top_p = 0.95`), DiffusionGemma's official sampler defaults (`temperature = 0.80 → 0.40`, `entropy_bound = 0.10`, `max_steps = 48`, adaptive stop `H < 0.005` & stability), the **Final Logit Softcapping** formula ($30.0 \cdot \tanh(z / 30.0)$), **Temperature-scaled Softmax ($P(t_i) = \text{softmax}(z_i / T)$), Top-K / Top-P (Nucleus) cutoff, weighted random sampling**, and **Shannon entropy ($H = -\sum p_i \ln p_i$) + Entropy-Bounded selection** all execute live in your browser as you drag the sliders.
+    - **Simulated candidate logits, MTP & DiffusionGemma traces**: Instead of scoring all `262,144` vocabulary tokens via a neural forward pass, each step uses a **curated top-6 pseudo-logit table** (plus a representative 4-token **MTP** speculative step and an 8-slot slice of a 256-token **DiffusionGemma** parallel denoising trace) so you can clearly see how Temperature, Top-K/Top-P, and the Entropy Bound shape sampling and re-noising.
 
 ### Key takeaway
 
-Next-token sampling turns the final Transformer hidden state into generated text—one step at a time:
+Next-token sampling turns the final Transformer hidden state into generated text—whether one token at a time or an entire canvas in parallel:
 
 - **Logits to probabilities**: The **Language Model Head (`lm_head`)** scores all `262,144` vocabulary tokens at once (reusing the tied embedding matrix and softcapping extreme logits at `30.0`), and **Softmax** converts those raw scores into a probability distribution summing to `100%`.
 - **Sampling shapes precision vs. creativity**: **Temperature ($T = 1.0$)** controls how sharp or flat the distribution is, while **Top-K (`64`)** and **Top-P (`0.95`)** prune the long tail of unlikely tokens so Gemma 4 stays coherent even when generating creatively.
-- **The Autoregressive Loop (& MTP speedup)**: An LLM generates responses **one token at a time** by appending each sampled token back into the input and repeating the forward pass until it emits `<turn|>` (`ID 106`) or `<eos>` (`ID 1`)—and Gemma 4's 4-layer **Multi-Token Prediction (MTP)** drafter accelerates this loop ~3× by proposing and verifying 4 tokens in a single parallel pass.
+- **Autoregressive, MTP & DiffusionGemma decoding**: Standard LLMs generate **one token at a time** until `<turn|>` (`ID 106`) or `<eos>` (`ID 1`). Gemma 4's 4-layer **MTP** drafter accelerates this loop ~3× by proposing and verifying 4 tokens in one pass, while **[DiffusionGemma](../tutorials/visual-guides/diffusiongemma.md)** uses **Uniform State Diffusion** (`T = 0.80 → 0.40`, `entropy_bound = 0.10`, adaptive stopping at `H < 0.005`) to denoise a full 256-token canvas in parallel.
 
 Now that we know how the model predicts the next token, let's see in **Step 5** how instruction tuning, chat templates, `<|think|>` reasoning channels, and tool calls turn this next-token loop into an intelligent assistant.
 
@@ -419,7 +447,7 @@ Every time you prompt Gemma 4, the five stages in this series work together in m
 1. **[Tokenization](#1-tokenization-from-text-to-numbers)** breaks text, digits, and control markers into integer IDs from a shared **262,144-token** vocabulary.
 2. **[Embeddings](#2-embeddings-turning-ids-into-meaning)** map those IDs (alongside projected image patches and audio frames) into high-dimensional meaning vectors (`1,536` to `5,376` dimensions), enhanced on mobile sizes (E2B/E4B) with flash-friendly **Per-Layer Embeddings (PLE)**.
 3. **[Attention & Transformer Layers](#3-attention-layers-connecting-context)** connect context across up to **256K tokens** by interleaving fast **Local Sliding Window** layers with memory-optimized **Global Attention** layers (`p-RoPE`, plus `K=V` on 12B/26B A4B/31B or cross-layer KV sharing on E2B/E4B), plus **GeGLU** or **Mixture-of-Experts (MoE)** feed-forward networks.
-4. **[Next-Token Sampling](#4-sampling-predicting-the-next-token)** converts the final vector into **262,144 logits**, applies Softmax with **Temperature (`1.0`)**, filters with **Top-K (`64`)** and **Top-P (`0.95`)**, and samples the next token—accelerated by **Multi-Token Prediction (MTP)** speculative decoding.
+4. **[Next-Token Sampling](#4-sampling-predicting-the-next-token)** converts the final vector into **262,144 logits**, applies Softmax with **Temperature (`1.0`)**, filters with **Top-K (`64`)** and **Top-P (`0.95`)**, and samples the next token—accelerated by **Multi-Token Prediction (MTP)** speculative decoding or parallelized via **DiffusionGemma** canvas denoising.
 5. **Chat Templates & Thinking Mode** use reserved tokens (<code class="token-turn">&lt;&#124;turn&gt;</code>, <code class="token-think">&lt;&#124;think&#124;&gt;</code>, <code class="token-think">&lt;&#124;channel&gt;thought</code>, <code class="token-tool">&lt;&#124;tool_call&gt;</code>) so the autoregressive loop plans, reasons, and acts as an intelligent assistant.
 
 ### What's next
@@ -428,6 +456,7 @@ Every time you prompt Gemma 4, the five stages in this series work together in m
 - [Prompt formatting](../get-started/prompt-formatting.md): every turn, thinking, multimodal and tool-use control token.
 - [A Visual Guide to Gemma 4](../tutorials/visual-guides/gemma-4.md): p-RoPE, K=V global attention, MoE routing and Per-Layer Embeddings, illustrated.
 - [A Visual Guide to MTP](../tutorials/visual-guides/mtp.md): drafter models and speculative decoding, step by step.
+- [A Visual Guide to DiffusionGemma](../tutorials/visual-guides/diffusiongemma.md): discrete text diffusion, entropy-bounded sampling, and multi-canvas blocks.
 - [Gemma 4 models](../models/gemma-4/index.md): compare E2B, E4B, 12B, 26B A4B and 31B specs and memory requirements.
 
 </section>
