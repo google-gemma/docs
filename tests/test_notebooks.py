@@ -126,6 +126,19 @@ tpl = "{% generation %}{{ message['content'] }}{% endgeneration %}"
         )
         self.assertNotIn("gemma-4/26b-a4b", candidates)
 
+    def test_cellgemma_notebook_installs_dependencies_before_loading_model(self):
+        source = notebooks.REPO_ROOT / "docs" / "models" / "cellgemma" / "inference.md"
+        cells = json.loads(notebooks.render(source))["cells"]
+        code = ["".join(cell["source"]) for cell in cells if cell["cell_type"] == "code"]
+        load_index = next(i for i, cell in enumerate(code) if "from transformers import" in cell)
+        self.assertTrue(
+            any(
+                cell.startswith("%%bash\npip install ") and "transformers" in cell
+                for cell in code[:load_index]
+            ),
+            "CellGemma must install dependencies before importing Transformers",
+        )
+
     def test_model_swap_rewrites_code_cells(self):
         body = """---
 title: Guide

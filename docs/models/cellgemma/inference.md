@@ -37,6 +37,12 @@ Match the decoder to your assay and cell context. The [Hugging Face repository](
 
 ## 1. Load CellGemma and ExpressionDecoders
 
+Install the Python packages used in this guide:
+
+```bash { .notebook-cell }
+pip install "transformers>=5.20.0" torch accelerate safetensors huggingface_hub numpy
+```
+
 Load the tokenizer and weights for [`google/cellgemma-e4b`](https://huggingface.co/google/cellgemma-e4b) in `bfloat16` using Hugging Face Transformers:
 
 ```python { .notebook-cell }
