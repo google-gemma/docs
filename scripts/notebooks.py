@@ -536,7 +536,8 @@ def main() -> int:
     for target, expected in outputs:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(expected, encoding="utf-8")
-        print(f"wrote {target.relative_to(REPO_ROOT)}")
+        display_path = target.relative_to(REPO_ROOT) if target.is_relative_to(REPO_ROOT) else target
+        print(f"wrote {display_path}")
     return 0
 
 

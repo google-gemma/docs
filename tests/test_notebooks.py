@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -103,6 +104,23 @@ tpl = "{% generation %}{{ message['content'] }}{% endgeneration %}"
             self.assertEqual(payload["nbformat"], 4)
             self.assertEqual(payload["cells"][:2], list(notebooks.LICENSE_CELLS))
             self.assertEqual(payload["cells"][3]["cell_type"], "code")
+
+    def test_cli_writes_custom_output_outside_repository(self):
+        source = notebooks.REPO_ROOT / "docs" / "models" / "cellgemma" / "inference.md"
+        script = notebooks.REPO_ROOT / "scripts" / "notebooks.py"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            for output in (Path("relative.ipynb"), root / "absolute.ipynb"):
+                with self.subTest(output=output):
+                    result = subprocess.run(
+                        [sys.executable, str(script), "--source", str(source), "--output", str(output)],
+                        cwd=root,
+                        capture_output=True,
+                        text=True,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertIn(f"wrote {output}", result.stdout)
+                    self.assertEqual(json.loads((root / output).read_text())["nbformat"], 4)
 
     def test_registered_notebooks_have_unique_outputs_and_code_cells(self):
         self.assertEqual(len(notebooks.SOURCES), 32)
