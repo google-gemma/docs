@@ -127,3 +127,10 @@ jobs:
           git push upstream "${SQUASH_SHA}:refs/heads/main"
           git push origin "${SQUASH_SHA}:refs/heads/main"
           gh api -X PATCH "repos/${SOURCE_REPO}/pulls/${PR_NUMBER}" -f state=closed
+
+          {
+            printf '### Published commit `%s` (closed PR #%s)\n\n' "${SQUASH_SHA:0:7}" "${PR_NUMBER}"
+            printf -- '- **Site deploy in progress:** Watch [Deploy Gemma Docs](https://github.com/google-gemma/docs/actions/workflows/deploy.yml) in `google-gemma/docs` (typically **2 to 4 minutes**).\n'
+            printf -- '- **Avoid pre-clicking new URLs:** Opening a new `gemma.ai` page before `Deploy Gemma Docs` finishes can cache a `404` on GitHub Pages edge nodes.\n'
+            printf -- '- **Existing page caching:** GitHub Pages serves `cache-control: max-age=600` (10 minutes). Pages visited recently (such as `/` and `/models/`) may stay cached for up to 10 minutes; use a hard refresh (`Cmd+Shift+R` or `Ctrl+Shift+R`) or incognito to verify.\n'
+          } >> "${GITHUB_STEP_SUMMARY}"
