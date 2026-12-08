@@ -8,6 +8,7 @@
 *[QLoRA]: LoRA applied on top of a quantized base model, so fine-tuning fits on a single consumer GPU
 *[SFT]: Supervised Fine-Tuning — training on prompt and response pairs
 *[DPO]: Direct Preference Optimization — aligning a model from preferred and rejected response pairs
+*[GRPO]: Group Relative Policy Optimization — a reinforcement learning algorithm that normalizes rewards across sampled group outputs without a critic model
 *[MoE]: Mixture of Experts — only a fraction of the model's parameters are active for any given token
 *[PLE]: Per-Layer Embeddings — layer-specific token embedding tables kept in flash storage rather than VRAM
 *[per-layer embeddings]: Layer-specific token embedding lookup tables that can stay in flash storage rather than VRAM
@@ -25,7 +26,6 @@
 *[OCR]: Optical Character Recognition — extracting written or printed text directly from images
 *[RLHF]: Reinforcement Learning from Human Feedback — aligning model behavior with human preferences
 *[CPT]: Continued Pre-Training — training a base model on unlabeled domain or language corpora before instruction tuning
-*[GRPO]: Group Relative Policy Optimization — a reinforcement learning algorithm that normalizes rewards across sampled group outputs without a critic model
 *[ORPO]: Odds Ratio Preference Optimization — a single-stage method that combines supervised fine-tuning and preference alignment without a reference model
 *[KTO]: Kahneman-Tversky Optimization — a preference alignment method that learns from binary desirable or undesirable signals rather than paired responses
 *[rsLoRA]: Rank-Stabilized LoRA — scales adapter outputs by alpha divided by the square root of rank to keep high-rank training stable

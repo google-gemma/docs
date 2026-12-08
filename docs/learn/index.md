@@ -18,9 +18,12 @@ Read them in any order. Nothing here is a prerequisite for using Gemma.
 <a class="card" href="how-llms-work.md">
   <span class="card-icon">{{ icon('lucide/play') }}</span>
   <div class="card-title">How LLMs work</div>
-  <p class="card-desc">Tokenize text, explore embedding space, inspect attention
-, tune Temperature, Top-K and Top-P, and stream a chat with thinking and tool ca
-lls.</p>
+  <p class="card-desc">Tokenize text, explore embedding space, inspect attention, tune Temperature, Top-K and Top-P, and stream a chat with thinking and tool calls.</p>
+</a>
+<a class="card" href="how-tuning-works.md">
+  <span class="card-icon">{{ icon('lucide/sliders-horizontal') }}</span>
+  <div class="card-title">How tuning works</div>
+  <p class="card-desc">Compare full fine-tuning, LoRA, QLoRA, DPO and GRPO, with the code for each.</p>
 </a>
 </div>
 

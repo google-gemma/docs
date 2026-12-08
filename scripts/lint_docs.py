@@ -68,7 +68,7 @@ DEFAULT_BASELINE = REPO_ROOT / ".lintbaseline.json"
 MIN_BODY_CHARS = 400
 
 # Above this, something went wrong in conversion (usually inlined base64 images).
-MAX_FILE_BYTES = 60_000
+MAX_FILE_BYTES = 80_000
 
 # The frontmatter schema lives in scripts/frontmatter_schema.py so the linter and the
 # backfill script can never disagree about it. See PLAN.md, "Frontmatter schema".

@@ -1,0 +1,355 @@
+{#-
+  Copyright 2026 Google LLC
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-#}
+
+{#-
+  Single-screen shell for the "How tuning works (with Gemma 4)" interactive guide (docs/learn/how-tuning-works.md).
+
+  Reuses the three-layer interactive tour shell (stylesheets/llm-shell.css, llm-stage.css,
+  llm-terminal.css, and javascripts/llm-ascii-shell.js):
+  1. a canvas running the procedural ASCII rendition of the Gemma mark + stage token fog,
+  2. the stage: one panel per tuning technique, mounting the shared interactive workbench
+     (javascripts/tuning-lab.js), and
+  3. a collapsible reading terminal docked at the bottom that shows the page body
+     (learn/how-tuning-works.md): one <section class="llm-doc"> "file" per stage.
+
+  Styles live in docs/stylesheets/llm-shell.css, llm-stage.css, llm-terminal.css,
+  lab-stage.css and lab-terminal.css (never inline, see the css lint check).
+-#}
+
+{% extends "main.html" %}
+
+{% set llm_steps = [
+  {
+    "id": "full", "no": "01", "icon": "cpu",
+    "short": "Full fine-tuning", "title": "Full fine-tuning: Every weight moves",
+    "file": "01-full-finetune.md", "anchor": "full-fine-tuning",
+    "lede": "Switch model size, batch, and GPU to watch memory scale when every weight trains in place."
+  },
+  {
+    "id": "lora", "no": "02", "icon": "sliders-horizontal",
+    "short": "LoRA", "title": "LoRA: Low-rank adapters on a frozen base",
+    "file": "02-lora.md", "anchor": "lora-adaptation",
+    "lede": "Adjust rank r and embeddings to watch adapter size, memory, and loss on a frozen base."
+  },
+  {
+    "id": "qlora", "no": "03", "icon": "boxes",
+    "short": "QLoRA", "title": "QLoRA: 4-bit NF4 base + 16-bit adapters",
+    "file": "03-qlora.md", "anchor": "qlora-4bit",
+    "lede": "Quantize the frozen base to 4-bit NF4 and compare GPU fit across Gemma 4 sizes."
+  },
+  {
+    "id": "dpo", "no": "04", "icon": "split",
+    "short": "DPO", "title": "DPO: Direct Preference Optimization",
+    "file": "04-dpo.md", "anchor": "dpo-alignment",
+    "lede": "See how scoring preference pairs against a disabled-adapter reference doubles activations."
+  },
+  {
+    "id": "grpo", "no": "05", "icon": "zap",
+    "short": "GRPO", "title": "GRPO: Group Relative Policy Optimization",
+    "file": "05-grpo.md", "anchor": "grpo-rl",
+    "lede": "Change group size G to watch rollout sampling, reward scoring, and memory scale."
+  }
+] %}
+
+{% block container %}
+<section class="llm-shell tuning-lab" id="tuning-lab" data-llm-shell data-llm-fog="tuning" data-step="overview"
+  data-technique="lora" data-running="false"
+  aria-label="How tuning works with Gemma 4: interactive guide">
+  <canvas class="llm-shell__canvas" data-llm-canvas aria-hidden="true"></canvas>
+
+  {#- Stage rail. Tabs pattern: arrow keys move between techniques once a tab has focus. -#}
+  <nav class="llm-shell__rail" aria-label="Tuning techniques">
+    <div class="llm-shell__tabs" role="tablist" aria-label="Tuning techniques" id="lab-techniques">
+      <button type="button" class="llm-shell__tab is-active" role="tab" id="llm-tab-overview" aria-selected="true"
+        aria-controls="llm-panel-overview" data-llm-step="overview" data-llm-file="00-overview.md"
+        data-llm-label="Overview">
+        <span class="llm-shell__tab-no">00</span><span class="llm-shell__tab-label">Overview</span>
+      </button>
+      {% for step in llm_steps %}
+      <button type="button" class="llm-shell__tab" role="tab" id="llm-tab-{{ step.id }}" tabindex="-1"
+        aria-selected="false" aria-controls="llm-panel-{{ step.id }}" data-llm-step="{{ step.id }}"
+        data-llm-file="{{ step.file }}" data-llm-label="{{ step.short | striptags }}">
+        <span class="llm-shell__tab-no">{{ step.no }}</span><span class="llm-shell__tab-label">{{ step.short }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </nav>
+
+  {#- Overview: the hero sits over the canvas; the mark is drawn around it. -#}
+  <div class="llm-shell__hero" id="llm-panel-overview" role="tabpanel" aria-labelledby="llm-tab-overview"
+    data-llm-hero>
+    <div class="llm-shell__hero-inner" data-llm-hero-text>
+      <p class="llm-shell__eyebrow">Learn &middot; Interactive guide</p>
+      <h1 class="llm-shell__title">How tuning works</h1>
+      <p class="llm-shell__tagline">Five techniques adapt Gemma 4 to your task: full fine-tuning, LoRA, QLoRA,
+        DPO, and GRPO. Watch which weights move, estimate the memory cost, and copy the code that runs it
+        for real.</p>
+      <div class="llm-overview-slot" id="lab-overview-widget"></div>
+      <div class="llm-shell__actions">
+        <button type="button" class="gemma-btn gemma-btn--primary" data-llm-step="full">
+          <span>Start the tour</span>
+          <svg class="gemma-btn__icon gemma-btn__icon--slide" width="16" height="16" viewBox="0 0 16 16" fill="none"
+            aria-hidden="true">
+            <path d="M3.25 8H12.75M12.75 8L8.5 3.75M12.75 8L8.5 12.25" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button type="button" class="gemma-btn gemma-btn--glass" data-llm-terminal-open>
+          <span>Read the overview</span>
+        </button>
+      </div>
+      <p class="llm-shell__keys" aria-hidden="true"><kbd>&larr;</kbd><kbd>&rarr;</kbd> stages &middot; <kbd>T</kbd>
+        terminal &middot; <kbd>Esc</kbd> close</p>
+    </div>
+  </div>
+
+  {#- One panel per technique. The shared interactive workbench moves into the active panel's slot. -#}
+  <div class="llm-shell__stage" data-llm-stage>
+    {% for step in llm_steps %}
+    {% set prev = llm_steps[loop.index0 - 1] if loop.index0 > 0 else none %}
+    {% set next = llm_steps[loop.index0 + 1] if loop.index0 + 1 < llm_steps | length else none %}
+    <section class="llm-shell__panel" id="llm-panel-{{ step.id }}" role="tabpanel"
+      aria-labelledby="llm-tab-{{ step.id }}" data-llm-panel="{{ step.id }}" hidden>
+      <div class="llm-shell__card">
+        <header class="llm-shell__panel-head">
+          <div class="llm-shell__panel-meta">
+            <span class="llm-shell__stage-no">Stage {{ step.no }} <span aria-hidden="true">/</span> 05</span>
+            <a class="llm-shell__chapter-link" href="#{{ step.anchor }}" data-llm-terminal-open>
+              <span class="llm-shell__icon" aria-hidden="true">{% include ".icons/lucide/book-open.svg" %}</span>
+              <span>Read the chapter</span>
+            </a>
+          </div>
+          <h2 class="llm-shell__panel-title">
+            <span class="llm-shell__icon llm-shell__icon--title" aria-hidden="true">{% include ".icons/lucide/" ~
+              step.icon ~ ".svg" %}</span>
+            <span>{{ step.title }}</span>
+          </h2>
+          <p class="llm-shell__panel-lede">{{ step.lede }}</p>
+        </header>
+        <div class="llm-shell__panel-body md-typeset">
+          <div class="lab-slot" data-lab-slot="{{ step.id }}">
+            {% if loop.first %}
+            <div class="lab-workbench" id="lab-workbench">
+              <div class="lab-grid">
+                <form class="lab-panel lab-panel--controls" id="lab-controls" aria-label="Simulation settings"
+                  onsubmit="return false">
+                  <h3 class="lab-panel__title">Settings</h3>
+
+                  <label class="lab-field">
+                    <span class="lab-field__label">Model size</span>
+                    <select class="lab-select" id="lab-size" name="size"></select>
+                    <span class="lab-field__note" id="lab-size-note"></span>
+                  </label>
+
+                  <label class="lab-field" data-for="lora qlora dpo grpo">
+                    <span class="lab-field__label">LoRA rank<output class="lab-field__value"
+                        id="lab-rank-out" for="lab-rank">16</output></span>
+                    <input class="lab-range" type="range" id="lab-rank" name="rank" min="4" max="128" step="4"
+                      value="16">
+                  </label>
+
+                  <label class="lab-field" data-for="grpo">
+                    <span class="lab-field__label">Group size</span>
+                    <select class="lab-select" id="lab-generations" name="generations">
+                      <option value="2">2 completions / prompt</option>
+                      <option value="4" selected>4 completions / prompt</option>
+                      <option value="8">8 completions / prompt</option>
+                    </select>
+                  </label>
+
+                  <div class="lab-field" data-for="lora qlora">
+                    <label class="lab-field--check">
+                      <input class="lab-check" type="checkbox" id="lab-embed" name="embed">
+                      <span class="lab-field__label">Train full embeddings <span
+                          class="lab-field__note">(<code>modules_to_save</code>)</span></span>
+                    </label>
+                    <span class="lab-field__note" id="lab-embed-note" hidden></span>
+                  </div>
+
+                  <label class="lab-field lab-field--check" data-for="lora qlora dpo grpo" data-arch="moe" hidden>
+                    <input class="lab-check" type="checkbox" id="lab-moe-experts" name="moeExperts" checked>
+                    <span class="lab-field__label">Adapt routed experts <span
+                        class="lab-field__note">(<code>target_parameters</code>; router stays frozen)</span></span>
+                  </label>
+
+                  <div class="lab-field-row">
+                    <label class="lab-field">
+                      <span class="lab-field__label">Batch size</span>
+                      <select class="lab-select" id="lab-batch" name="batch">
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                        <option value="4">4</option>
+                        <option value="8">8</option>
+                        <option value="16">16</option>
+                      </select>
+                    </label>
+
+                    <label class="lab-field">
+                      <span class="lab-field__label">Seq length</span>
+                      <select class="lab-select" id="lab-seq" name="seq">
+                        <option value="512">512 tok</option>
+                        <option value="1024" selected>1024 tok</option>
+                        <option value="2048">2048 tok</option>
+                        <option value="4096">4096 tok</option>
+                        <option value="8192">8192 tok</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <label class="lab-field lab-field--check">
+                    <input class="lab-check" type="checkbox" id="lab-ckpt" name="ckpt" checked>
+                    <span class="lab-field__label">Gradient checkpointing</span>
+                  </label>
+
+                  <label class="lab-field">
+                    <span class="lab-field__label">Optimizer</span>
+                    <select class="lab-select" id="lab-optim" name="optim">
+                      <option value="adamw_torch_8bit" selected>adamw_torch_8bit (2 B/param)</option>
+                      <option value="paged_adamw_8bit">paged_adamw_8bit (2 B/param*)</option>
+                      <option value="adamw_bnb_8bit">adamw_bnb_8bit (2 B/param*)</option>
+                      <option value="adamw_torch_fused">adamw_torch_fused &middot; bf16 (4 B)</option>
+                      <option value="adamw_torch_fused_fp32">adamw_torch_fused &middot; fp32 (8 B)</option>
+                    </select>
+                    <span class="lab-field__note" id="lab-optim-note" hidden></span>
+                  </label>
+
+                  <label class="lab-field">
+                    <span class="lab-field__label">GPU</span>
+                    <select class="lab-select" id="lab-gpu" name="gpu">
+                      <option value="16">Colab T4 &middot; 16 GB</option>
+                      <option value="24" selected>L4 / RTX 4090 &middot; 24 GB</option>
+                      <option value="40">A100 &middot; 40 GB</option>
+                      <option value="80">A100 / H100 &middot; 80 GB</option>
+                      <option value="141">H200 &middot; 141 GB</option>
+                    </select>
+                    <span class="lab-field__note" id="lab-gpu-note" hidden></span>
+                  </label>
+
+                  <button class="lab-button lab-button--primary" type="button" id="lab-run">
+                    <span class="lab-button__idle">Run training simulation</span>
+                    <span class="lab-button__busy">Training&hellip;</span>
+                  </button>
+                </form>
+
+                <div class="lab-panel lab-panel--stage">
+                  <h3 class="lab-panel__title">What moves, what is frozen</h3>
+                  <div class="lab-stage" id="lab-stage" role="img"
+                    aria-label="Diagram of the model showing frozen and trainable parts for the selected technique"
+                    aria-describedby="lab-stage-caption"></div>
+                  <p class="lab-stage__caption" id="lab-stage-caption"></p>
+                </div>
+
+                <div class="lab-panel lab-panel--metrics" aria-live="polite">
+                  <h3 class="lab-panel__title">Cost at a glance <span class="lab-panel__tag">estimate</span></h3>
+                  <dl class="lab-metrics">
+                    <div class="lab-metric">
+                      <dt>Trainable parameters</dt>
+                      <dd><strong class="lab-metric__big" id="m-trainable">&ndash;</strong> <span
+                          class="lab-metric__sub" id="m-trainable-sub"></span></dd>
+                      <dd class="lab-meter" aria-hidden="true"><span class="lab-meter__base"
+                          id="m-base-bar"></span><span class="lab-meter__fill" id="m-trainable-bar"></span></dd>
+                    </div>
+                    <div class="lab-metric">
+                      <dt>Training memory</dt>
+                      <dd><strong class="lab-metric__big" id="m-vram">&ndash;</strong> <span class="lab-badge"
+                          id="m-fit"></span></dd>
+                      <dd class="lab-vram" id="m-vram-bar" aria-hidden="true">
+                        <span class="lab-vram__seg lab-vram__seg--weights" data-seg="weights"></span><span
+                          class="lab-vram__seg lab-vram__seg--grads" data-seg="grads"></span><span
+                          class="lab-vram__seg lab-vram__seg--optim" data-seg="optim"></span><span
+                          class="lab-vram__seg lab-vram__seg--act" data-seg="act"></span>
+                        <span class="lab-vram__budget" id="m-budget"><i></i></span>
+                      </dd>
+                      <dd class="lab-legend" id="m-legend"></dd>
+                    </div>
+                    <div class="lab-metric lab-metric--row">
+                      <div>
+                        <dt>Step speed</dt>
+                        <dd><strong class="lab-metric__big" id="m-speed">&ndash;</strong><span
+                            class="lab-metric__sub" id="m-speed-sub">vs. full (ckpt on)</span></dd>
+                      </div>
+                      <div>
+                        <dt>What you ship</dt>
+                        <dd><strong class="lab-metric__big" id="m-artifact">&ndash;</strong><span
+                            class="lab-metric__sub" id="m-artifact-sub"></span></dd>
+                      </div>
+                    </div>
+                  </dl>
+                  <div class="lab-loss" id="lab-loss" role="img" aria-label="Simulated training curve"></div>
+                </div>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        <footer class="llm-shell__panel-foot">
+          {% if prev %}
+          <button type="button" class="llm-shell__nav-btn" data-llm-step="{{ prev.id }}">&larr; {{ prev.no }} {{
+            prev.short }}</button>
+          {% else %}
+          <button type="button" class="llm-shell__nav-btn" data-llm-step="overview">&larr; 00 Overview</button>
+          {% endif %}
+          <button type="button" class="llm-shell__nav-btn llm-shell__nav-btn--read" data-llm-terminal-open>
+            <span aria-hidden="true">&gt;_</span> Read the details
+          </button>
+          {% if next %}
+          <button type="button" class="llm-shell__nav-btn llm-shell__nav-btn--next" data-llm-step="{{ next.id }}">{{
+            next.no }} {{ next.short }} &rarr;</button>
+          {% else %}
+          <a class="llm-shell__nav-btn llm-shell__nav-btn--next" href="{{ 'tuning/qlora/' | url }}">Run the QLoRA
+            guide &rarr;</a>
+          {% endif %}
+        </footer>
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+
+  {#- Reading terminal. The body is the rendered page: a lead paragraph, then one .llm-doc per stage. -#}
+  <aside class="llm-terminal" data-llm-terminal aria-label="Reading terminal">
+    <div class="llm-terminal__handle" data-llm-terminal-handle aria-hidden="true"></div>
+    <div class="llm-terminal__bar" data-llm-terminal-bar>
+      <span class="llm-terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="llm-terminal__path">gemma@docs:~/how-tuning-works</span>
+      <span class="llm-terminal__cmd" aria-hidden="true">$ cat <span data-llm-terminal-file>00-overview.md</span></span>
+      <span class="llm-terminal__hint" data-llm-terminal-hint></span>
+      <button type="button" class="llm-terminal__btn" data-llm-terminal-max aria-pressed="false"
+        title="Maximize terminal" aria-label="Maximize terminal">
+        <span class="llm-shell__icon llm-terminal__icon-expand" aria-hidden="true">{% include ".icons/lucide/expand.svg" %}</span>
+        <span class="llm-shell__icon llm-terminal__icon-shrink" aria-hidden="true">{% include ".icons/lucide/shrink.svg" %}</span>
+      </button>
+      <button type="button" class="llm-terminal__btn llm-terminal__toggle" data-llm-terminal-toggle
+        aria-expanded="false" aria-controls="llm-terminal-body">
+        <span data-llm-terminal-toggle-label>Expand</span>
+        <span class="llm-terminal__chevron" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="llm-terminal__body" id="llm-terminal-body" data-llm-terminal-body>
+      <div class="llm-terminal__screen md-typeset" data-llm-terminal-screen>
+        <p class="llm-terminal__prompt" aria-hidden="true">$ cat <span data-llm-terminal-file>00-overview.md</span></p>
+        {#- data-md-component="content": the theme renders Mermaid, adds code copy buttons, wraps
+        tables and mounts tooltips only inside this component, and this template replaces the
+        stock .md-content container that normally carries it. -#}
+        <div class="llm-terminal__content" data-llm-terminal-content data-md-component="content">
+          {{ page.content }}
+        </div>
+        <p class="llm-terminal__prompt llm-terminal__prompt--end" aria-hidden="true">$ <span
+            class="llm-terminal__caret"></span></p>
+      </div>
+    </div>
+  </aside>
+</section>
+{% endblock %}
