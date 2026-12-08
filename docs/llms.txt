@@ -84,6 +84,7 @@ Follow the Markdown links below to read canonical page content without cloning t
 - [Gemma on Google Cloud](https://gemma.ai/deployment/google-cloud.md): Deploy, serve, and fine-tune Gemma 4 on Google Cloud: Cloud Run, GKE, the Agent Development Kit, vLLM on TPUs, MaxText, and Sovereign Cloud.
 - [Get started with Gemma and LangChain](https://gemma.ai/deployment/langchain.md): This tutorial shows you how to get started with Gemma and LangChain, running in Google Cloud or in your Colab environment.
 - [Run Gemma with Unsloth](https://gemma.ai/deployment/unsloth.md): Run Gemma 4 with Unsloth — the desktop Studio app, dynamic-quant GGUFs for llama.cpp, and 2x faster fine-tuning.
+- [Hybrid model routing with Gemma and Gemini](https://gemma.ai/deployment/hybrid-routing.md): Pair local or self-hosted Gemma 4 with hosted Gemini to reduce inference cost, lower latency, and keep private data off the network.
 
 ## Fine-tune
 - [Fine-tuning overview](https://gemma.ai/tuning.md): Pick a training stage, a method, a GPU budget, and a base checkpoint before you fine-tune Gemma 4.

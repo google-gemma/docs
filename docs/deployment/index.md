@@ -90,6 +90,9 @@ Inference servers and managed platforms for production traffic.
 For enterprise deployments, Google Cloud also offers the
 [Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma).
 
+To combine local or self-hosted Gemma 4 with Gemini in one application, see
+[Hybrid model routing](hybrid-routing.md).
+
 Make sure your intended model format — Keras built-in, Safetensors, or GGUF — is supported by
 the framework you pick.
 

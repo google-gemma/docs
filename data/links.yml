@@ -129,6 +129,8 @@ links:
     url: https://github.com/google-gemma/awesome-gemma
   gemma-translator:
     url: https://github.com/google-gemma/gemma-translator
+  gembassy:
+    url: https://github.com/google-gemma/gembassy
   gemma-github:
     url: https://github.com/google-gemma
   vertex-use-gemma:

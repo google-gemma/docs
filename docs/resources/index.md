@@ -40,6 +40,11 @@ and the model collections worth bookmarking.
   <div class="card-title">Gemma Translator <span class="card-ext">↗</span></div>
   <p class="card-desc">End-to-end spoken and text translation system powered by Gemma models.</p>
 </a>
+<a class="card" href="https://github.com/google-gemma/gembassy" target="_blank" rel="noopener">
+  <span class="card-icon">{{ icon('lucide/boxes') }}</span>
+  <div class="card-title">Gembassy <span class="card-ext">↗</span></div>
+  <p class="card-desc">Offline multi-agent smart-home council running five isolated Gemma 4 agents locally.</p>
+</a>
 <a class="card" href="https://github.com/google-gemma" target="_blank" rel="noopener">
   <span class="card-icon">{{ icon('simple/github') }}</span>
   <div class="card-title">google-gemma on GitHub <span class="card-ext">↗</span></div>

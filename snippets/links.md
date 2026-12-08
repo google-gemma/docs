@@ -39,6 +39,7 @@
 [gemma-skills-repo]: https://github.com/google-gemma/gemma-skills
 [awesome-gemma]: https://github.com/google-gemma/awesome-gemma
 [gemma-translator]: https://github.com/google-gemma/gemma-translator
+[gembassy]: https://github.com/google-gemma/gembassy
 [gemma-github]: https://github.com/google-gemma
 [vertex-use-gemma]: https://cloud.google.com/vertex-ai/docs/generative-ai/open-models/use-gemma
 [unsloth-gemma4]: https://unsloth.ai/docs/models/gemma-4

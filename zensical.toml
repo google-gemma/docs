@@ -192,6 +192,7 @@ nav = [
       { "LangChain" = "deployment/langchain.md" },
       { "Unsloth" = "deployment/unsloth.md" },
     ]},
+    { "Hybrid routing" = "deployment/hybrid-routing.md" },
   ]},
 
   { "Fine-tune" = [
