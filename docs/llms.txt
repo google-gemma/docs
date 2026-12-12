@@ -63,7 +63,7 @@ Follow the Markdown links below to read canonical page content without cloning t
 - [RecurrentGemma model card](https://gemma.ai/models/recurrentgemma/model-card.md): RecurrentGemma is a family of open language models built on a novel recurrent architecture developed at Google.
 - [Inference with RecurrentGemma using JAX and Flax](https://gemma.ai/models/recurrentgemma/inference.md): Run sampling and inference with RecurrentGemma 2B Instruct using Google DeepMind's recurrentgemma library and JAX.
 - [RecurrentGemma — Fine-tuning using JAX and Flax](https://gemma.ai/models/recurrentgemma/fine-tuning.md): Fine-tune RecurrentGemma 2B Instruct for English-French translation using JAX, Flax, and the MTNT noisy-text dataset.
-- [DataGemma](https://gemma.ai/models/datagemma.md): DataGemma is a research tool that lets users ask questions in plain language and receive answers based on publicly available statistical data in the Data Commons repository.
+- [DataGemma](https://gemma.ai/models/datagemma.md): DataGemma was a 2024 research release exploring how to ground Gemma 2 models in statistical data from Data Commons. The hosted endpoint and companion Colab notebooks have been retired.
 - [Gemma Scope](https://gemma.ai/models/gemma-scope.md): Gemma Scope 2 is a comprehensive, open suite of interpretability tools designed for the Gemma 3 model collection.
 - [Gemma for abstractive proposition segmentation (APS)](https://gemma.ai/models/gemma-aps.md): Abstractive proposition segmentation (APS) is an analysis technique that breaks down text information into component parts.
 - [Gemma model releases](https://gemma.ai/models/releases.md): Dated release history for every Gemma model, from Gemma 1 through Gemma 4 and the specialized variants.
