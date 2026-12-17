@@ -7,6 +7,14 @@ source_url: "https://ai.google.dev/gemma/docs/releases.md.txt"
 
 This page documents releases for the Gemma family of models.
 
+## December 17, 2026
+
+- Release of [EmbeddingGemma for Biomedicine](https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed) in 440M (text and image) and 270M (text-only) active parameter sizes (740M unified checkpoint).
+
+## December 3, 2026
+
+- Release of [MedGemma 2](https://developers.google.com/health-ai-developer-foundations/medgemma) in E4B and 26B A4B (MoE) parameter sizes.
+
 ## December 1, 2026
 
 - Release of [CellGemma](cellgemma/model-card.md) in E4B parameter size.
