@@ -265,6 +265,17 @@ def generate_cellgemma_response(
             eos_token_id=[tokenizer.eos_token_id, eot_id],
         )
     gen_tokens = outputs[0, inputs["input_ids"].shape[1] :]
+    # Report why generation stopped. A stop token has to be emitted for the ranked
+    # list to be complete; comparing the generated length against max_new_tokens is
+    # not enough on its own, because generation can also halt at the model's context
+    # limit before that budget is reached.
+    stop_ids = (tokenizer.eos_token_id, eot_id)
+    stopped_on_token = len(gen_tokens) > 0 and gen_tokens[-1].item() in stop_ids
+    if not stopped_on_token:
+        print(
+            f"stop_reason=no_stop_token: {len(gen_tokens)} tokens generated with no "
+            "EOS/EOT, so the ranked list is cut off rather than finished."
+        )
     return tokenizer.decode(gen_tokens, skip_special_tokens=True).strip()
 
 
@@ -277,6 +288,8 @@ print(drug_response)
 Stage 2 turns those discrete `+GENE` and `-GENE` tokens back into continuous expression numbers.
 
 First, we split the generated tokens into upregulated (`+`) and downregulated (`-`) lists, discarding any token not present in the dataset's gene vocabulary while **preserving rank order**—genes predicted earlier correspond to larger residual shifts. Then we pass each gene's direction, rank, list lengths, task indicator, and baseline expression into `tahoe_decoder` to obtain per-gene residual deltas (`residual_vec`).
+
+When `stop_reason` is `no_stop_token` the ranked list is cut off, and the two published implementations decode that case differently. This guide passes every parsed token to the decoder as it stands. The hosted demo ([`engine.py`](https://huggingface.co/spaces/google/cellgemma/blob/328fef021e6f56f780da3a6f27a67b7c7a2c3d1d/engine.py#L742-L762)) keeps only the first valid occurrence of each gene symbol, and for a truncated response it floors the effective `len(up)` and `len(down)` passed to the decoder at 550. A capped response decoded below is therefore not the prediction the demo returns for that same response.
 
 Adding `residual_vec` to `baseline` gives the predicted post-perturbation expression, and subtracting `ctrl_expr` yields the predicted log-fold change (LFC):
 
